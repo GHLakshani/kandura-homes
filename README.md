@@ -14,7 +14,7 @@ All listings, agents and prices are sample data.
 - Saved properties (favourites), remembered in the browser
 - Agent dashboard: KPIs, listings table with status changes and delete, enquiries inbox, add-listing form
 - Data saved by the API to a JSON file, so changes survive a restart
-- Illustrated property images drawn in SVG (no image files), responsive down to 360px, light and dark mode
+- Property photo galleries (main photo, arrows, thumbnails), responsive down to 360px, light and dark mode
 
 ## Project structure
 ```
@@ -73,3 +73,6 @@ Reset the data to the sample listings: `npm run reset-db`.
 - **Split**: deploy `server/` as a Node service and `client/` on Vercel or Netlify with `VITE_API_URL` set to the API's URL.
 
 The dashboard has no login yet; add authentication before using it with real data.
+
+## Photo credits
+Property photos are from [Unsplash](https://unsplash.com) and used under the [Unsplash License](https://unsplash.com/license). They are stock photos and do not show the actual listed properties.

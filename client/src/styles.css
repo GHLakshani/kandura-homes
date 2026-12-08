@@ -54,7 +54,8 @@ input[type=range]{padding:0;min-height:32px;border:0;background:none;accent-colo
 .seg button{border:0;background:none;color:var(--ink);font-weight:600;font-size:15px;font-family:inherit;padding:0 14px;border-radius:8px;cursor:pointer;min-width:56px}
 .seg button.on{background:var(--blue);color:#fff}
 .hero-pic{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3;cursor:pointer;box-shadow:0 20px 50px rgba(18,59,90,.25)}
-.hero-pic .art{position:absolute;inset:0;width:100%;height:100%}
+.hero-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.35),transparent 45%);pointer-events:none}
+.hero-chip{z-index:1}
 .hero-chip{position:absolute;left:16px;bottom:16px;right:16px;max-width:360px;background:var(--card);color:var(--ink);padding:12px 16px;border-radius:12px;display:grid}
 .hero-chip b{color:var(--coral-ink);font-size:20px}.hero-chip span{font-size:14px}
 @media(max-width:1000px){.search{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.seg{grid-column:1/-1}.search .btn{grid-column:1/-1}}
@@ -65,8 +66,10 @@ input[type=range]{padding:0;min-height:32px;border:0;background:none;accent-colo
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(18,59,90,.14)}
-.card-img{position:relative;aspect-ratio:16/10}
-.card-img .art{position:absolute;inset:0;width:100%;height:100%}
+.card-img{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--panel)}
+.card .photo{transition:transform .4s}
+.card:hover .photo{transform:scale(1.04)}
+.photo-count{position:absolute;left:12px;bottom:10px;display:inline-flex;align-items:center;gap:5px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:700;padding:4px 8px;border-radius:6px}
 .card-body{padding:14px 16px 16px}
 .card-body h3{margin:2px 0 4px}
 .price{color:var(--coral-ink);font-weight:800;font-size:19px;margin:0;white-space:nowrap}
@@ -105,8 +108,15 @@ label.inline{display:flex;align-items:center;gap:8px}label.inline select{width:a
 .back{display:inline-block;margin-bottom:16px}
 .detail-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
 .head-right{display:flex;align-items:center;gap:12px}
-.gallery{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:21/9;margin:16px 0 28px}
-.gallery .art{position:absolute;inset:0;width:100%;height:100%}
+.gallery-wrap{margin:16px 0 28px}
+.gallery{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:21/9;background:var(--panel)}
+.g-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#102a3d;font-size:28px;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.g-nav.prev{left:14px}.g-nav.next{right:14px}
+.g-count{position:absolute;right:14px;bottom:14px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:6px}
+.thumbs{display:flex;gap:10px;margin-top:10px;overflow-x:auto}
+.thumbs button{position:relative;flex:0 0 120px;aspect-ratio:3/2;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;opacity:.7;background:var(--panel)}
+.thumbs button.on{border-color:var(--blue);opacity:1}
+.thumbs button:hover{opacity:1}
 .gallery .tag.status{right:16px;top:16px}
 .detail-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:start;margin-bottom:40px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:0 0 28px}
@@ -146,3 +156,7 @@ label.inline{display:flex;align-items:center;gap:8px}label.inline select{width:a
 .foot{background:#0b2638;color:#dbe7f0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;padding:40px max(5vw,16px)}
 .foot .muted{color:#9fb6c7}.logo-text{font-size:20px;margin-bottom:6px}
 .demo-note{grid-column:1/-1;font-size:13px;color:#9fb6c7;border-top:1px solid rgba(255,255,255,.15);padding-top:16px;margin:0}
+
+/* photos */
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:560px){.thumbs button{flex-basis:88px}}

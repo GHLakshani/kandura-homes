@@ -1,6 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { api } from './api.js';
-import PropertyArt from './PropertyArt.jsx';
+import { Photo, PhotoCount, Gallery } from './Photos.jsx';
 
 /* Cities, property types and agents come from GET /api/meta */
 const MetaContext = createContext({ cities: [], types: [], agents: {} });
@@ -57,7 +57,8 @@ function Card({ l, saved, toggleSave }) {
   return (
     <article className="card" onClick={() => go(`property-${l.id}`)} tabIndex={0} onKeyDown={e => e.key === 'Enter' && go(`property-${l.id}`)}>
       <div className="card-img">
-        <PropertyArt listing={l} />
+        <Photo listing={l} />
+        <PhotoCount listing={l} />
         <span className={`tag ${l.purpose === 'Rent' ? 'rent' : ''}`}>For {l.purpose.toLowerCase()}</span>
         {l.status !== 'Active' && <span className="tag status">{l.status}</span>}
         <Heart on={saved.includes(l.id)} onClick={() => toggleSave(l.id)} />
@@ -147,7 +148,7 @@ function Home({ listings, saved, toggleSave, setFilters }) {
           </form>
         </div>
         <div className="hero-pic" onClick={() => go(`property-${hero.id}`)}>
-          <PropertyArt listing={hero} />
+          <Photo listing={hero} eager />
           <div className="hero-chip"><b>{fmtPrice(hero)}</b><span>{hero.title}</span></div>
         </div>
       </section>
@@ -326,7 +327,7 @@ function Detail({ id, listings, saved, toggleSave, addEnquiry }) {
           <Heart on={saved.includes(l.id)} onClick={() => toggleSave(l.id)} />
         </div>
       </div>
-      <div className="gallery"><PropertyArt listing={l} />{l.status !== 'Active' && <span className="tag status">{l.status}</span>}</div>
+      <Gallery key={l.id} listing={l}>{l.status !== 'Active' && <span className="tag status">{l.status}</span>}</Gallery>
       <div className="detail-grid">
         <div>
           <dl className="facts">

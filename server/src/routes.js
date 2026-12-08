@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { db } from './db.js';
-import { CITIES, TYPES, AGENTS } from './seed.js';
+import { CITIES, TYPES, AGENTS, DEFAULT_IMAGES } from './seed.js';
 
 const router = Router();
 const PURPOSES = ['Sale', 'Rent'];
@@ -54,14 +54,13 @@ router.post('/listings', (req, res) => {
   if (!CITIES.includes(b.city)) return bad(res, 'Unknown city.');
 
   const id = Math.max(100, ...db.listings.map(l => l.id)) + 1;
-  const walls = ['#f4efe6', '#e6eef5', '#f6e9d8', '#eef3e8'];
   const listing = {
     id, title, type: b.type, purpose: b.purpose, city: b.city, price,
     beds: Number(b.beds) || 0, baths: Number(b.baths) || 0, size: Number(b.size) || 0, land: Number(b.land) || 0,
     year: new Date().getFullYear(), status: 'Active', featured: false, listed: today(),
     agent: AGENTS[b.agent] ? b.agent : 'ap',
     features: ['New listing'], desc: 'Details to follow. Contact the agent for a viewing.',
-    scene: { sky: 'day', wall: walls[id % 4], roof: '#9b4a32', palms: b.city === 'Galle' || b.city === 'Negombo' },
+    images: [DEFAULT_IMAGES[b.type]],
   };
   db.update(s => { s.listings.unshift(listing); });
   res.status(201).json(listing);
