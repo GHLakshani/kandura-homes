@@ -1,0 +1,22 @@
+{
+  "name": "kandura-homes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Real estate listings app: React (Vite) frontend and Node.js/Express REST API.",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm start -w server",
+    "reset-db": "npm run reset -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
